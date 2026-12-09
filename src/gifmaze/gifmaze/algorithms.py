@@ -325,9 +325,10 @@ def astar(maze, encode_func, speed, start=None, end=None):
         """
         The Euclidean distance between two cells.
         """
+        from math import hypot
         xA, yA = cellA
         xB, yB = cellB
-        return ((xA - yA) * (xA - yA) + (xB - yB) * (xB - yB)) ** 0.5
+        return hypot(xA - xB, yA - yB)
 
     bar = tqdm(total=len(maze.cells) - 1, desc="Solving maze by A*")
     came_from = {start: start}
